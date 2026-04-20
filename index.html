@@ -1,0 +1,2762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marka da Paz — Seja um franqueado da maior grife de moda cristã</title>
+<meta property="og:title" content="Marka da Paz — Seja um franqueado da maior grife de moda cristã">
+<meta property="og:description" content="Zero royalties. ROI 12-18 meses. +36 lojas no Brasil e no mundo. Vista uma missão.">
+<meta property="og:image" content="assets/logo/og-preview.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Franquia Marka da Paz: zero royalties, ROI 12-18 meses, faturamento até R$ 100k/mês. Vista uma missão.">
+<link rel="icon" type="image/png" href="assets/logo/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+<style>
+:root {
+  --bg: #0A0A0A; --bg-alt: #141414; --bg-light: #F9F7F4;
+  --ink: #FAF7F0; --ink-light: #0D0D0D;
+  --ink-muted: rgba(250, 247, 240, 0.65);
+  --ink-soft: rgba(250, 247, 240, 0.45);
+  --gold: #D4A017; --gold-soft: #E8C063; --gold-deep: #A37F12;
+  --mission: #C0392B; --brasil: #6B7A3D;
+  --border: rgba(250, 247, 240, 0.08);
+  --border-hi: rgba(212, 160, 23, 0.25);
+  --surface: #1A1A1A; --glow: rgba(212, 160, 23, 0.18);
+  --ease: cubic-bezier(.22,1,.36,1);
+  --container: 1200px; --text-max: 680px;
+  --radius: 24px; --radius-sm: 12px; --radius-pill: 100px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink);
+  font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+h1, h2, h3, .display {
+  font-family: 'Fraunces', serif; font-weight: 400;
+  line-height: 1.05; letter-spacing: -0.02em;
+}
+.italic { font-style: italic; font-weight: 300; }
+.label {
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.25em;
+  color: var(--gold);
+}
+
+/* Stars */
+.stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.35; }
+.grid-overlay {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(212,160,23,0.018) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(212,160,23,0.018) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+}
+
+/* Progress bar */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-soft));
+  z-index: 200; width: 0%; transition: width 0.1s linear;
+}
+
+/* Loader */
+.loader {
+  position: fixed; inset: 0; z-index: 999;
+  background: var(--bg);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+.loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-logo {
+  width: 180px; height: auto; border-radius: 20px;
+  filter: drop-shadow(0 0 60px rgba(212,160,23,0.3));
+  animation: loader-pulse 2.5s ease-in-out infinite;
+}
+@keyframes loader-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.03); opacity: 1; }
+}
+.loader-text {
+  font-family: 'Fraunces', serif; font-style: italic; font-weight: 300;
+  color: var(--gold); font-size: 18px; margin-top: 32px;
+  letter-spacing: 0.05em;
+}
+.loader-progress {
+  width: 200px; height: 2px; background: var(--border);
+  border-radius: 100px; overflow: hidden; margin-top: 28px;
+}
+.loader-progress-fill {
+  width: 0%; height: 100%; background: var(--gold);
+  animation: loader-fill 2.5s ease-in-out forwards;
+}
+@keyframes loader-fill {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* Navbar */
+.navbar {
+  position: fixed; top: 16px; left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px); max-width: 1200px;
+  z-index: 100;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.5s var(--ease);
+}
+.navbar.scrolled {
+  max-width: 820px;
+  background: rgba(10, 10, 10, 0.95);
+  border-color: var(--border-hi);
+}
+.navbar.scrolled .nav-links {
+  gap: 20px;
+  font-size: 12px;
+}
+.navbar.scrolled .nav-links a:nth-child(n+5) {
+  display: none;
+}
+.nav-logo-wrap {
+  display: flex; align-items: center; gap: 14px;
+  text-decoration: none; color: var(--ink);
+}
+.nav-logo-img {
+  height: 48px; width: auto; display: block;
+  transition: height 0.5s var(--ease); border-radius: 8px;
+}
+.navbar.scrolled .nav-logo-img { height: 40px; }
+.nav-logo-divider {
+  width: 1px; height: 24px;
+  background: var(--border-hi); display: block;
+}
+.nav-logo-tag {
+  font-family: 'Fraunces', serif; font-style: italic; font-weight: 300;
+  font-size: 15px; color: var(--gold); letter-spacing: 0.02em;
+}
+.nav-links {
+  display: flex; gap: 28px; font-size: 13px;
+  color: var(--ink-muted);
+}
+.nav-links a {
+  color: inherit; text-decoration: none;
+  transition: color 0.3s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px; background: var(--gold);
+  transition: width 0.4s var(--ease);
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta { display: flex; gap: 12px; align-items: center; }
+.nav-shop {
+  font-size: 13px; color: var(--gold);
+  text-decoration: none; padding: 8px 14px;
+  transition: opacity 0.3s;
+}
+.nav-shop:hover { opacity: 0.7; }
+.btn-primary {
+  background: var(--gold); color: #0A0A0A;
+  border: none; padding: 11px 22px; border-radius: 100px;
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.4s var(--ease);
+  position: relative; overflow: hidden;
+}
+.btn-primary::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--gold-soft);
+  transform: translateX(-101%);
+  transition: transform 0.5s var(--ease);
+  z-index: 0;
+}
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-primary > * { position: relative; z-index: 1; }
+.btn-ghost {
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--border); padding: 11px 22px;
+  border-radius: 100px; font-family: inherit;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.3s;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+.btn-large { padding: 16px 32px; font-size: 15px; }
+.btn-xl { padding: 20px 40px; font-size: 16px; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .navbar { padding: 10px 16px; }
+  .nav-links { display: none; }
+  .nav-shop { display: none; }
+  .nav-logo-divider { display: none; }
+  .nav-logo-tag { display: none; }
+  .nav-logo-img { height: 38px; }
+}
+
+/* Hero */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 140px 24px 80px; z-index: 1;
+}
+.hero-inner { max-width: 1000px; text-align: center; position: relative; }
+.orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(100px); opacity: 0.3; pointer-events: none;
+}
+.orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+  top: -200px; left: -100px;
+}
+.orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, var(--mission) 0%, transparent 70%);
+  bottom: -100px; right: -80px; opacity: 0.18;
+}
+.hero .kicker {
+  display: inline-block; padding: 8px 20px;
+  border: 1px solid var(--border-hi); border-radius: 100px;
+  margin-bottom: 32px; background: rgba(212,160,23,0.04);
+}
+.hero h1 {
+  font-size: clamp(56px, 9vw, 128px);
+  margin-bottom: 28px;
+}
+.hero h1 .line1, .hero h1 .line2 { display: block; }
+.hero h1 .line2 {
+  font-style: italic; font-weight: 300;
+  color: var(--gold); font-size: 0.92em;
+}
+.hero-sub {
+  font-size: clamp(16px, 1.4vw, 20px);
+  color: var(--ink-muted);
+  max-width: 620px; margin: 0 auto 48px;
+  line-height: 1.55;
+}
+.hero-cta {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+}
+.scroll-hint {
+  position: absolute; bottom: 32px; left: 50%;
+  transform: translateX(-50%); font-size: 11px;
+  letter-spacing: 0.3em; color: var(--ink-soft);
+  text-transform: uppercase;
+  animation: hint-float 2.5s ease-in-out infinite;
+}
+@keyframes hint-float {
+  0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.45; }
+  50% { transform: translateX(-50%) translateY(8px); opacity: 0.8; }
+}
+
+/* Scroll animation hero */
+.scroll-anim-section {
+  position: relative; height: 400vh;
+  background: radial-gradient(circle at center, #1a1a1a 0%, var(--bg) 70%);
+}
+.scroll-anim-sticky {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.scroll-anim-placeholder {
+  width: 100%; height: 100%;
+  background: #0A0A0A;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.scroll-anim-canvas {
+  width: 100%; height: 100%;
+  display: block; border-radius: 24px;
+}
+.scroll-loader {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  color: var(--gold); z-index: 2;
+  transition: opacity 0.6s ease;
+}
+.scroll-loader.hidden { opacity: 0; pointer-events: none; }
+.scroll-loader-spinner {
+  width: 48px; height: 48px;
+  border: 3px solid rgba(212,160,23,0.2);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: loaderSpin 1s linear infinite;
+}
+@keyframes loaderSpin { to { transform: rotate(360deg); } }
+.scroll-loader p {
+  margin-top: 16px; font-family: 'Inter', sans-serif;
+  font-size: 13px; color: var(--ink-muted);
+  letter-spacing: 1px;
+}
+.anim-annotation {
+  position: absolute; bottom: 80px; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-hi);
+  border-radius: 20px; padding: 24px 32px;
+  display: flex; align-items: center; gap: 20px;
+  max-width: 520px; z-index: 10;
+  opacity: 0; transition: opacity 0.6s ease;
+  color: var(--ink);
+}
+.anim-annotation.visible { opacity: 1; }
+.ann-number {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 42px; color: var(--gold);
+  line-height: 1;
+}
+.ann-content h4 {
+  font-family: 'Fraunces', serif; font-size: 18px;
+  margin-bottom: 4px; color: var(--ink);
+}
+.ann-content p {
+  font-size: 13px; color: var(--ink-muted); margin: 0;
+}
+.ann-stat {
+  font-family: 'Fraunces', serif; font-size: 28px;
+  color: var(--gold); margin-left: auto;
+  padding-left: 20px; border-left: 1px solid var(--border-hi);
+}
+
+/* Section base */
+.section { position: relative; padding: 140px 24px; z-index: 1; }
+.container { max-width: 1200px; margin: 0 auto; }
+.section-number {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 18px; color: var(--gold);
+  margin-bottom: 20px; display: inline-block;
+}
+
+/* Manifesto */
+.manifesto {
+  display: grid; grid-template-columns: 1.2fr 1fr;
+  gap: 80px; align-items: center;
+}
+.manifesto h2 { font-size: clamp(42px, 5vw, 72px); margin-bottom: 32px; }
+.manifesto p {
+  color: var(--ink-muted); font-size: 17px;
+  line-height: 1.75; max-width: 560px; margin-bottom: 24px;
+}
+.blockquote {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-weight: 300; font-size: clamp(24px, 2.8vw, 36px);
+  line-height: 1.3; color: var(--gold);
+  padding: 32px 0 32px 32px;
+  border-left: 1px solid var(--gold);
+  margin: 40px 0 16px;
+}
+.blockquote-caption {
+  font-size: 12px; color: var(--ink-soft);
+  letter-spacing: 0.1em;
+}
+.manifesto-photo {
+  aspect-ratio: 3/4; background: var(--surface);
+  border: 1px dashed var(--border-hi); border-radius: 24px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.manifesto-photo::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    45deg, transparent, transparent 12px,
+    rgba(212, 160, 23, 0.04) 12px, rgba(212, 160, 23, 0.04) 24px
+  );
+}
+.photo-inner {
+  text-align: center; padding: 32px; z-index: 1; color: var(--ink-soft);
+}
+.photo-inner .icon {
+  font-size: 48px; display: block; margin-bottom: 16px;
+  color: var(--gold-deep);
+}
+.photo-size {
+  font-size: 11px; color: var(--gold);
+  font-family: monospace; margin-top: 16px;
+  background: rgba(212,160,23,0.08);
+  padding: 4px 12px; border-radius: 100px;
+  display: inline-block;
+}
+
+@media (max-width: 900px) {
+  .manifesto { grid-template-columns: 1fr; gap: 48px; }
+  .section { padding: 96px 20px; }
+}
+
+/* Statement */
+.statement {
+  background: var(--bg-alt); text-align: center;
+  padding: 160px 24px; position: relative; z-index: 1;
+}
+.statement h2 {
+  font-size: clamp(42px, 5.5vw, 80px);
+  max-width: 900px; margin: 0 auto 24px;
+}
+.statement h2 .italic-line {
+  display: block; font-style: italic;
+  font-weight: 300; color: var(--gold);
+}
+.statement-sub {
+  color: var(--ink-muted); font-size: 18px;
+  max-width: 520px; margin: 0 auto;
+}
+
+/* Numbers */
+.numbers-header { text-align: center; margin-bottom: 80px; }
+.numbers-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px;
+}
+.number-card { text-align: center; }
+.number-card .iconify {
+  font-size: 36px; color: var(--gold); margin-bottom: 20px;
+}
+.number-card .number {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(56px, 7vw, 96px);
+  line-height: 1; color: var(--gold);
+  margin-bottom: 12px; letter-spacing: -0.03em;
+}
+.number-card .label-card {
+  font-size: 12px; color: var(--ink-muted);
+  text-transform: uppercase; letter-spacing: 0.15em;
+  font-weight: 500;
+}
+@media (max-width: 900px) {
+  .numbers-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+}
+
+/* Modelos */
+.modelos-header {
+  text-align: center; margin-bottom: 80px;
+  max-width: 700px; margin-left: auto; margin-right: auto;
+}
+.modelos-header h2 {
+  font-size: clamp(38px, 4.5vw, 64px); margin-bottom: 20px;
+}
+.modelos-header p { color: var(--ink-muted); font-size: 17px; }
+.modelos-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.modelo-card {
+  background: rgba(250,247,240,0.03);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 24px; padding: 40px;
+  transition: all 0.5s var(--ease);
+  display: flex; flex-direction: column;
+}
+.modelo-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-hi);
+  background: rgba(212,160,23,0.04);
+  box-shadow: 0 30px 80px rgba(212,160,23,0.08);
+}
+.modelo-card .iconify {
+  font-size: 42px; color: var(--gold); margin-bottom: 24px;
+}
+.modelo-card h3 {
+  font-size: 32px; margin-bottom: 16px; font-family: 'Fraunces', serif;
+}
+.modelo-card p {
+  color: var(--ink-muted); margin-bottom: 24px; line-height: 1.6; flex: 1;
+}
+.badge-gold {
+  display: inline-block; background: rgba(212,160,23,0.1);
+  border: 1px solid var(--border-hi); color: var(--gold);
+  font-size: 12px; padding: 6px 14px; border-radius: 100px;
+  font-weight: 500; letter-spacing: 0.05em;
+  align-self: flex-start;
+}
+@media (max-width: 900px) {
+  .modelos-grid { grid-template-columns: 1fr; }
+}
+
+/* Numeros econômicos */
+.economics {
+  background: var(--bg-alt);
+  padding: 140px 24px;
+}
+.economics-grid {
+  display: grid; grid-template-columns: 1fr 1.2fr;
+  gap: 80px; align-items: center;
+}
+.economics h2 {
+  font-size: clamp(42px, 5vw, 72px);
+  font-style: italic; font-weight: 300;
+  color: var(--ink);
+}
+.economics h2 strong {
+  font-style: normal; font-weight: 400; color: var(--gold);
+}
+.econ-stats { display: flex; flex-direction: column; gap: 0; }
+.econ-stat {
+  display: grid; grid-template-columns: 1fr 2fr;
+  gap: 40px; padding: 32px 0; align-items: baseline;
+  border-bottom: 1px solid var(--border);
+}
+.econ-stat:first-child { border-top: 1px solid var(--border); }
+.econ-number {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  color: var(--gold); line-height: 1;
+  letter-spacing: -0.02em;
+}
+.econ-label {
+  font-size: 14px; color: var(--ink-muted);
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .economics-grid { grid-template-columns: 1fr; gap: 48px; }
+  .econ-stat { grid-template-columns: 1fr; gap: 8px; }
+}
+
+/* Diferenciais */
+.diferenciais {
+  padding: 140px 24px; background: var(--bg);
+  position: relative; overflow: hidden;
+}
+.diferenciais::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(212,160,23,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+.dif-header {
+  text-align: center; margin-bottom: 80px;
+  max-width: 700px; margin-left: auto; margin-right: auto;
+  position: relative;
+}
+.dif-header h2 { font-size: clamp(38px, 4.5vw, 64px); margin-bottom: 20px; }
+.dif-header h2 .italic { color: var(--gold); }
+.dif-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 24px; position: relative;
+}
+.dif-card {
+  background: rgba(250,247,240,0.03);
+  border: 1px solid var(--border); border-radius: 24px;
+  padding: 32px; transition: all 0.5s var(--ease); position: relative;
+}
+.dif-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 40px rgba(212,160,23,0.1);
+  background: rgba(212,160,23,0.03);
+}
+.dif-card .iconify {
+  font-size: 36px; color: var(--gold); margin-bottom: 20px;
+}
+.dif-card h4 {
+  font-family: 'Fraunces', serif; font-size: 22px;
+  margin-bottom: 12px; color: var(--ink);
+}
+.dif-card p { font-size: 14px; color: var(--ink-muted); line-height: 1.6; }
+@media (max-width: 900px) { .dif-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .dif-grid { grid-template-columns: 1fr; } }
+
+/* Mercado statement */
+.mercado {
+  text-align: center; padding: 180px 24px;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 100%);
+}
+.mercado h2 {
+  font-size: clamp(48px, 7vw, 104px);
+  margin: 24px auto;
+  font-style: italic; font-weight: 300;
+  color: var(--gold); max-width: 900px;
+}
+.mercado p {
+  color: var(--ink-muted); font-size: 18px;
+  max-width: 580px; margin: 0 auto;
+}
+
+/* Testimonials */
+.testimonials {
+  padding: 140px 24px; background: var(--bg-alt);
+}
+.testimonials-header {
+  text-align: center; margin-bottom: 80px;
+}
+.testimonials-header h2 {
+  font-size: clamp(38px, 4.5vw, 64px);
+}
+.testimonials-header h2 .italic {
+  font-style: italic; color: var(--gold); font-weight: 300;
+}
+.test-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.test-card {
+  background: rgba(250,247,240,0.03);
+  border: 1px solid var(--border); border-radius: 24px;
+  padding: 40px; display: flex; flex-direction: column; gap: 24px;
+}
+.test-photo {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--surface); display: flex;
+  align-items: center; justify-content: center;
+  border: 1px dashed var(--border-hi);
+}
+.test-photo .iconify { color: var(--gold-deep); font-size: 32px; }
+.test-quote {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 18px; line-height: 1.5; color: var(--ink);
+  flex: 1;
+}
+.test-info {
+  display: flex; justify-content: space-between;
+  align-items: flex-end; padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.test-name {
+  font-weight: 600; color: var(--ink); font-size: 14px;
+}
+.test-city {
+  color: var(--ink-soft); font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+.test-badge {
+  background: rgba(212,160,23,0.1);
+  border: 1px solid var(--border-hi);
+  color: var(--gold); font-size: 11px;
+  padding: 6px 12px; border-radius: 100px;
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .test-grid { grid-template-columns: 1fr; }
+}
+
+/* Projetos sociais */
+.social {
+  position: relative; padding: 180px 24px;
+  background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%);
+  overflow: hidden;
+}
+.social-photo-bg {
+  position: absolute; inset: 0;
+  background: var(--surface);
+  border: 1px dashed var(--border-hi);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0.3;
+}
+.social-photo-bg::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    45deg, transparent, transparent 16px,
+    rgba(212,160,23,0.06) 16px, rgba(212,160,23,0.06) 32px
+  );
+}
+.social-content {
+  position: relative; z-index: 2;
+  max-width: 700px; margin: 0 auto; text-align: center;
+  background: rgba(10,10,10,0.7);
+  backdrop-filter: blur(12px);
+  padding: 60px 40px; border-radius: 32px;
+  border: 1px solid var(--border-hi);
+}
+.social h2 {
+  font-size: clamp(42px, 5vw, 72px);
+  margin: 24px 0;
+  font-style: italic; font-weight: 300;
+  color: var(--gold);
+}
+.social p {
+  color: var(--ink-muted); font-size: 17px;
+  max-width: 480px; margin: 0 auto;
+}
+
+/* Coleções */
+.colecoes { padding: 140px 24px; }
+.colecoes-header { text-align: center; margin-bottom: 60px; }
+.colecoes-header h2 {
+  font-size: clamp(38px, 4.5vw, 64px);
+  margin-bottom: 20px;
+}
+.colecoes-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.colecao-card {
+  aspect-ratio: 3/4; background: var(--surface);
+  border: 1px dashed var(--border-hi); border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 20px;
+}
+.colecao-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    45deg, transparent, transparent 10px,
+    rgba(212,160,23,0.04) 10px, rgba(212,160,23,0.04) 20px
+  );
+}
+.colecao-label {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 14px; color: var(--gold);
+  text-align: center; z-index: 1;
+  padding: 8px 16px; background: rgba(10,10,10,0.7);
+  backdrop-filter: blur(8px); border-radius: 100px;
+}
+.colecoes-cta {
+  text-align: center; margin-top: 48px;
+}
+@media (max-width: 900px) {
+  .colecoes-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Form candidatura */
+.form-section {
+  padding: 140px 24px;
+  background: var(--bg-alt);
+}
+.form-grid {
+  display: grid; grid-template-columns: 1fr 1.2fr;
+  gap: 80px; align-items: start;
+}
+.form-left h2 {
+  font-size: clamp(42px, 5vw, 72px);
+  margin: 24px 0;
+}
+.form-left h2 .italic {
+  font-style: italic; font-weight: 300; color: var(--gold);
+}
+.form-left p {
+  color: var(--ink-muted); font-size: 17px;
+  margin-bottom: 16px;
+}
+.form-left p.small {
+  font-size: 14px; color: var(--ink-soft);
+  padding: 16px 20px; background: rgba(212,160,23,0.04);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 12px 12px 0; margin-top: 32px;
+}
+.form-card {
+  background: rgba(250,247,240,0.03);
+  border: 1px solid var(--border-hi);
+  border-radius: 32px; padding: 48px;
+  backdrop-filter: blur(14px);
+}
+.form-row { margin-bottom: 20px; }
+.form-row label {
+  display: block; font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--gold); margin-bottom: 8px; font-weight: 600;
+}
+.form-row input, .form-row select, .form-row textarea {
+  width: 100%; background: rgba(10,10,10,0.5);
+  border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 16px; font-family: inherit;
+  font-size: 15px; color: var(--ink);
+  transition: border-color 0.3s;
+}
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+  outline: none; border-color: var(--gold);
+}
+.form-row textarea { resize: vertical; min-height: 100px; }
+.form-grid-2 {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.form-checkboxes {
+  display: flex; gap: 12px; flex-wrap: wrap;
+}
+.form-check {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px; background: rgba(10,10,10,0.5);
+  border: 1px solid var(--border); border-radius: 100px;
+  cursor: pointer; transition: all 0.3s;
+  font-size: 13px;
+}
+.form-check:hover { border-color: var(--gold); }
+.form-check input { display: none; }
+.form-check.checked {
+  background: rgba(212,160,23,0.15);
+  border-color: var(--gold); color: var(--gold);
+}
+.form-whatsapp-link {
+  text-align: center; margin-top: 24px;
+  font-size: 13px; color: var(--ink-soft);
+}
+.form-whatsapp-link a { color: var(--gold); text-decoration: none; font-weight: 600; }
+@media (max-width: 900px) {
+  .form-grid { grid-template-columns: 1fr; gap: 48px; }
+  .form-card { padding: 32px 24px; }
+  .form-grid-2 { grid-template-columns: 1fr; }
+}
+
+/* FAQ */
+.faq { padding: 140px 24px; }
+.faq-header { text-align: center; margin-bottom: 60px; }
+.faq-header h2 { font-size: clamp(38px, 4.5vw, 64px); }
+.faq-list { max-width: 800px; margin: 0 auto; }
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  padding: 24px 0; cursor: pointer;
+}
+.faq-q {
+  display: flex; justify-content: space-between;
+  align-items: center; gap: 20px;
+  font-family: 'Fraunces', serif; font-size: 20px;
+  color: var(--ink); transition: color 0.3s;
+}
+.faq-item:hover .faq-q { color: var(--gold); }
+.faq-q .iconify {
+  font-size: 24px; color: var(--gold);
+  transition: transform 0.4s var(--ease);
+  flex-shrink: 0;
+}
+.faq-item.open .faq-q .iconify { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.5s var(--ease),
+              margin-top 0.3s ease;
+  color: var(--ink-muted); line-height: 1.7; font-size: 15px;
+}
+.faq-item.open .faq-a { max-height: 300px; margin-top: 16px; }
+
+/* CTA finale */
+.cta-final {
+  text-align: center; padding: 180px 24px;
+  background: radial-gradient(ellipse at center, #111 0%, #000 100%);
+  position: relative;
+}
+.cta-logo {
+  height: 160px; width: auto;
+  margin: 0 auto 48px; display: block;
+  border-radius: 16px;
+  filter: drop-shadow(0 0 40px rgba(212,160,23,0.25));
+  animation: cta-logo-pulse 4s ease-in-out infinite;
+}
+@keyframes cta-logo-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 40px rgba(212,160,23,0.25));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 70px rgba(212,160,23,0.4));
+    transform: scale(1.02);
+  }
+}
+.cta-final h2 {
+  font-size: clamp(48px, 6vw, 96px);
+  margin: 24px auto 40px; max-width: 900px;
+  font-style: italic; font-weight: 300;
+}
+.cta-final h2 strong {
+  font-style: normal; font-weight: 400; color: var(--gold);
+}
+@media (max-width: 768px) {
+  .cta-logo { height: 120px; margin-bottom: 36px; }
+}
+
+/* Footer */
+.footer {
+  background: #050505; padding: 80px 24px 40px;
+  border-top: 1px solid var(--border);
+}
+.footer-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 60px; max-width: 1200px; margin: 0 auto;
+  padding-bottom: 60px; border-bottom: 1px solid var(--border);
+}
+.footer-brand img {
+  height: 64px; width: auto; border-radius: 8px;
+  margin-bottom: 20px;
+}
+.footer-brand p {
+  color: var(--ink-muted); font-size: 14px;
+  line-height: 1.6; max-width: 320px;
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-weight: 300;
+}
+.footer h5 {
+  font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.25em; color: var(--gold);
+  margin-bottom: 20px; font-weight: 600;
+  font-family: 'Inter', sans-serif;
+}
+.footer ul { list-style: none; }
+.footer ul li {
+  margin-bottom: 12px; font-size: 14px;
+  color: var(--ink-muted);
+}
+.footer ul li a {
+  color: inherit; text-decoration: none; transition: color 0.3s;
+}
+.footer ul li a:hover { color: var(--gold); }
+.footer-bottom {
+  display: flex; justify-content: space-between;
+  align-items: center; max-width: 1200px; margin: 0 auto;
+  padding-top: 40px; flex-wrap: wrap; gap: 20px;
+}
+.footer-social { display: flex; gap: 16px; }
+.footer-social a {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-muted); transition: all 0.3s;
+  text-decoration: none;
+}
+.footer-social a:hover {
+  border-color: var(--gold); color: var(--gold);
+}
+.footer-legal {
+  font-size: 12px; color: var(--ink-soft);
+  letter-spacing: 0.05em;
+}
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* Animations */
+.fade-up {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* Reveal section banner (sticky guide) */
+.demo-banner {
+  position: fixed; bottom: 16px; right: 16px; z-index: 150;
+  background: rgba(212,160,23,0.15);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--gold); color: var(--gold);
+  padding: 10px 16px; border-radius: 100px;
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  display: flex; align-items: center; gap: 8px;
+}
+.demo-banner .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gold);
+  animation: demo-pulse 2s ease-in-out infinite;
+}
+@keyframes demo-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+/* ===== V2 — NEW SECTIONS CSS ===== */
+
+/* Real photo styling (replace placeholders) */
+.real-photo {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  border-radius: inherit;
+}
+
+/* TIMELINE (1990 → 2026) */
+.timeline {
+  padding: 140px 24px; position: relative;
+  background: var(--bg);
+}
+.timeline-header { text-align: center; margin-bottom: 100px; }
+.timeline-header h2 {
+  font-size: clamp(38px, 4.5vw, 64px);
+  margin-top: 24px;
+}
+.timeline-header h2 .italic { color: var(--gold); }
+.timeline-track {
+  position: relative; max-width: 1000px;
+  margin: 0 auto;
+}
+.timeline-track::before {
+  content: ''; position: absolute;
+  left: 50%; top: 0; bottom: 0;
+  width: 1px; background: linear-gradient(
+    180deg, transparent, var(--gold) 10%, var(--gold) 90%, transparent
+  );
+  transform: translateX(-50%);
+}
+.timeline-item {
+  position: relative; margin-bottom: 80px;
+  display: grid; grid-template-columns: 1fr 40px 1fr;
+  gap: 40px; align-items: center;
+}
+.timeline-item:nth-child(odd) .timeline-content {
+  grid-column: 1; text-align: right;
+}
+.timeline-item:nth-child(odd) .timeline-year {
+  grid-column: 3; text-align: left;
+}
+.timeline-item:nth-child(even) .timeline-content {
+  grid-column: 3; text-align: left;
+}
+.timeline-item:nth-child(even) .timeline-year {
+  grid-column: 1; text-align: right;
+}
+.timeline-dot {
+  grid-column: 2; width: 16px; height: 16px;
+  background: var(--gold); border-radius: 50%;
+  margin: 0 auto; position: relative; z-index: 2;
+  box-shadow: 0 0 0 4px rgba(212,160,23,0.15),
+              0 0 30px rgba(212,160,23,0.4);
+}
+.timeline-year {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: clamp(40px, 4.5vw, 64px); color: var(--gold);
+  line-height: 1;
+}
+.timeline-content h4 {
+  font-family: 'Fraunces', serif; font-size: 22px;
+  margin-bottom: 10px; color: var(--ink);
+}
+.timeline-content p {
+  font-size: 14px; color: var(--ink-muted); line-height: 1.6;
+}
+@media (max-width: 768px) {
+  .timeline-track::before { left: 20px; }
+  .timeline-item {
+    grid-template-columns: 40px 1fr !important;
+    gap: 20px; margin-bottom: 48px;
+  }
+  .timeline-item .timeline-dot { grid-column: 1; }
+  .timeline-item .timeline-content,
+  .timeline-item .timeline-year {
+    grid-column: 2 !important;
+    text-align: left !important;
+  }
+  .timeline-year { font-size: 32px; margin-bottom: 8px; }
+}
+
+/* JORNADA — 5 ETAPAS */
+.jornada {
+  padding: 140px 24px;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 100%);
+  position: relative;
+}
+.jornada-header { text-align: center; margin-bottom: 80px; }
+.jornada-header h2 {
+  font-size: clamp(38px, 4.5vw, 64px);
+  margin-top: 24px;
+}
+.jornada-header h2 .italic { color: var(--gold); }
+.jornada-header p {
+  color: var(--ink-muted); font-size: 17px;
+  margin-top: 20px; max-width: 600px;
+  margin-left: auto; margin-right: auto;
+}
+.jornada-steps {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 16px; max-width: 1200px; margin: 0 auto;
+  position: relative;
+}
+.jornada-steps::before {
+  content: ''; position: absolute;
+  top: 40px; left: 10%; right: 10%; height: 1px;
+  background: linear-gradient(90deg,
+    transparent, var(--border-hi) 10%,
+    var(--border-hi) 90%, transparent);
+  z-index: 0;
+}
+.jornada-step {
+  background: rgba(10,10,10,0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 32px 24px;
+  text-align: center; position: relative;
+  transition: all 0.4s var(--ease);
+}
+.jornada-step:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 20px 50px rgba(212,160,23,0.08);
+}
+.step-number {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--gold);
+  color: var(--gold); display: flex;
+  align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-size: 24px;
+  margin: 0 auto 20px; position: relative; z-index: 1;
+  transition: all 0.4s var(--ease);
+}
+.jornada-step:hover .step-number {
+  background: var(--gold); color: var(--bg);
+  box-shadow: 0 0 30px rgba(212,160,23,0.4);
+}
+.step-icon {
+  font-size: 28px; color: var(--gold);
+  margin-bottom: 12px; display: block;
+}
+.step-title {
+  font-family: 'Fraunces', serif; font-size: 17px;
+  color: var(--ink); margin-bottom: 8px;
+}
+.step-desc {
+  font-size: 13px; color: var(--ink-muted); line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .jornada-steps { grid-template-columns: repeat(2, 1fr); }
+  .jornada-steps::before { display: none; }
+}
+@media (max-width: 560px) {
+  .jornada-steps { grid-template-columns: 1fr; }
+}
+
+/* MAPPA TERRITORI */
+.mapa-section {
+  padding: 140px 24px;
+  background: radial-gradient(ellipse at top, rgba(212,160,23,0.05), transparent 60%), var(--bg);
+}
+.mapa-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+  max-width: 1200px; margin: 0 auto;
+}
+.mapa-left h2 {
+  font-size: clamp(38px, 4.5vw, 64px);
+  margin: 24px 0;
+}
+.mapa-left h2 .italic { color: var(--gold); font-style: italic; }
+.mapa-left p {
+  color: var(--ink-muted); font-size: 16px;
+  margin-bottom: 16px; line-height: 1.6;
+}
+.mapa-stats {
+  display: flex; gap: 24px; margin-top: 32px; flex-wrap: wrap;
+}
+.mapa-stat {
+  background: rgba(212,160,23,0.06);
+  border: 1px solid var(--border-hi);
+  padding: 16px 24px; border-radius: 14px;
+  flex: 1; min-width: 140px;
+}
+.mapa-stat-num {
+  font-family: 'Fraunces', serif; font-size: 32px;
+  color: var(--gold); line-height: 1;
+  margin-bottom: 4px;
+}
+.mapa-stat-lbl {
+  font-size: 11px; color: var(--ink-muted);
+  text-transform: uppercase; letter-spacing: 0.12em;
+}
+.mapa-visual {
+  position: relative; aspect-ratio: 1;
+  max-width: 480px; margin: 0 auto;
+}
+.mapa-svg {
+  width: 100%; height: 100%;
+  filter: drop-shadow(0 0 40px rgba(212,160,23,0.15));
+}
+.mapa-pin {
+  position: absolute; width: 10px; height: 10px;
+  background: var(--gold); border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(212,160,23,0.15),
+              0 0 20px var(--gold);
+  animation: pin-pulse 2.5s ease-in-out infinite;
+}
+.mapa-pin.taken { background: var(--mission); box-shadow: 0 0 0 4px rgba(192,57,43,0.2); }
+@keyframes pin-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+}
+.mapa-legend {
+  display: flex; gap: 20px; justify-content: center;
+  margin-top: 24px; font-size: 12px; color: var(--ink-muted);
+}
+.mapa-legend span { display: flex; align-items: center; gap: 8px; }
+.mapa-legend .dot {
+  width: 10px; height: 10px; border-radius: 50%;
+}
+.mapa-legend .dot.avail { background: var(--gold); }
+.mapa-legend .dot.taken { background: var(--mission); }
+@media (max-width: 900px) {
+  .mapa-grid { grid-template-columns: 1fr; gap: 48px; }
+}
+
+/* PRESS */
+.press {
+  padding: 100px 24px;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.press-label {
+  text-align: center;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 40px;
+}
+.press-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 32px; align-items: center;
+  max-width: 1100px; margin: 0 auto;
+}
+.press-item {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 22px; color: var(--ink-muted);
+  text-align: center; opacity: 0.7;
+  transition: all 0.4s var(--ease);
+  letter-spacing: 0.02em;
+}
+.press-item:hover {
+  opacity: 1; color: var(--gold);
+  transform: scale(1.05);
+}
+@media (max-width: 900px) {
+  .press-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .press-item { font-size: 18px; }
+}
+@media (max-width: 560px) {
+  .press-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* PARCERIAS */
+.parcerias {
+  padding: 120px 24px;
+  background: var(--bg);
+}
+.parcerias-header { text-align: center; margin-bottom: 60px; }
+.parcerias-header h2 {
+  font-size: clamp(38px, 4.5vw, 56px);
+  margin-top: 24px;
+}
+.parcerias-header h2 .italic { color: var(--gold); }
+.parcerias-header p { color: var(--ink-muted); margin-top: 16px; }
+.parcerias-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 24px; max-width: 1000px; margin: 0 auto;
+}
+.parc-card {
+  background: rgba(250,247,240,0.03);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 32px;
+  text-align: center; transition: all 0.4s var(--ease);
+}
+.parc-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+.parc-card .iconify {
+  font-size: 40px; color: var(--gold);
+  margin-bottom: 16px;
+}
+.parc-card h5 {
+  font-family: 'Fraunces', serif;
+  font-size: 18px; margin-bottom: 8px;
+  color: var(--ink);
+}
+.parc-card p {
+  font-size: 13px; color: var(--ink-muted);
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .parcerias-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .parcerias-grid { grid-template-columns: 1fr; }
+}
+
+/* COMO NOS TORNAMOS — storia crescita con foto reale */
+.story-growth {
+  padding: 160px 24px;
+  background: var(--bg);
+  position: relative; overflow: hidden;
+}
+.story-growth-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+  max-width: 1200px; margin: 0 auto;
+}
+.story-image {
+  aspect-ratio: 4/5;
+  border-radius: 28px; overflow: hidden;
+  position: relative;
+  box-shadow: 0 40px 120px rgba(0,0,0,0.5);
+}
+.story-image::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg,
+    transparent 60%, rgba(10,10,10,0.6));
+  pointer-events: none;
+}
+.story-content h2 {
+  font-size: clamp(42px, 5vw, 72px);
+  margin: 24px 0;
+}
+.story-content h2 .italic { color: var(--gold); }
+.story-content > p {
+  color: var(--ink-muted); font-size: 17px;
+  line-height: 1.75; margin-bottom: 20px;
+}
+.story-quote {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-weight: 300; font-size: 24px;
+  line-height: 1.4; color: var(--gold);
+  border-left: 1px solid var(--gold);
+  padding-left: 28px; margin: 32px 0;
+}
+.story-highlights {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 20px; margin-top: 40px;
+}
+.story-highlight {
+  padding: 20px; background: rgba(212,160,23,0.04);
+  border: 1px solid var(--border-hi); border-radius: 14px;
+}
+.story-highlight .iconify {
+  font-size: 24px; color: var(--gold);
+  margin-bottom: 10px;
+}
+.story-highlight h5 {
+  font-family: 'Fraunces', serif; font-size: 15px;
+  margin-bottom: 4px; color: var(--ink);
+}
+.story-highlight p {
+  font-size: 12px; color: var(--ink-muted);
+  line-height: 1.5; margin: 0;
+}
+@media (max-width: 900px) {
+  .story-growth-grid { grid-template-columns: 1fr; gap: 48px; }
+  .story-image { aspect-ratio: 16/10; }
+  .story-highlights { grid-template-columns: 1fr; }
+}
+
+/* ===== V3 — UPGRADES ===== */
+
+/* Real photo in colecoes (make them clickable with hover) */
+.colecao-card {
+  text-decoration: none;
+  transition: all 0.5s var(--ease);
+}
+.colecao-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: 0 30px 60px rgba(212,160,23,0.15);
+}
+.colecao-card .real-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+  z-index: 0;
+}
+.colecao-card:hover .real-photo {
+  transform: scale(1.08);
+}
+.colecao-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    transparent 40%, rgba(10,10,10,0.95) 100%);
+  z-index: 1;
+}
+.colecao-card .colecao-label {
+  position: relative;
+  z-index: 2;
+  align-self: flex-end;
+  margin-top: auto;
+}
+
+/* Testimonials background real photo */
+.testimonials {
+  position: relative; overflow: hidden;
+}
+.testimonials-bg {
+  position: absolute; inset: 0;
+  z-index: 0; opacity: 0.08;
+  overflow: hidden;
+}
+.testimonials-bg-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.2);
+}
+
+/* Social section real photo */
+.social-real-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  filter: brightness(0.7) contrast(1.1) sepia(0.3);
+}
+
+/* CALCOLATORE ROI */
+.calculator-section {
+  padding: 140px 24px;
+  background: radial-gradient(ellipse at top, rgba(212,160,23,0.06), transparent 60%), var(--bg);
+  position: relative;
+}
+.calc-header { text-align: center; margin-bottom: 64px; }
+.calc-header h2 {
+  font-size: clamp(38px, 4.5vw, 64px);
+  margin-top: 24px;
+}
+.calc-header h2 .italic { color: var(--gold); }
+.calc-header p {
+  color: var(--ink-muted); font-size: 17px;
+  margin-top: 16px; max-width: 560px;
+  margin-left: auto; margin-right: auto;
+}
+.calc-grid {
+  display: grid; grid-template-columns: 1fr 1.2fr;
+  gap: 60px; max-width: 1100px;
+  margin: 0 auto; align-items: stretch;
+}
+.calc-inputs {
+  background: rgba(250,247,240,0.03);
+  border: 1px solid var(--border);
+  border-radius: 28px; padding: 40px;
+  backdrop-filter: blur(14px);
+}
+.calc-inputs h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; margin-bottom: 32px;
+  color: var(--ink);
+}
+.calc-field { margin-bottom: 32px; }
+.calc-field-head {
+  display: flex; justify-content: space-between;
+  align-items: baseline; margin-bottom: 12px;
+}
+.calc-field-label {
+  font-size: 12px; text-transform: uppercase;
+  letter-spacing: 0.15em; color: var(--gold);
+  font-weight: 600;
+}
+.calc-field-value {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; color: var(--ink);
+  font-style: italic;
+}
+.calc-slider {
+  width: 100%; height: 4px;
+  background: var(--border); border-radius: 100px;
+  -webkit-appearance: none; appearance: none;
+  outline: none; cursor: pointer;
+}
+.calc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--gold);
+  cursor: pointer; border: 3px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--gold), 0 0 20px rgba(212,160,23,0.5);
+  transition: transform 0.2s;
+}
+.calc-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+.calc-slider::-moz-range-thumb {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--gold); border: 3px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--gold);
+  cursor: pointer;
+}
+.calc-output {
+  background: linear-gradient(135deg, rgba(212,160,23,0.12), rgba(212,160,23,0.03));
+  border: 1px solid var(--gold);
+  border-radius: 28px; padding: 48px 40px;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  position: relative; overflow: hidden;
+}
+.calc-output::before {
+  content: ''; position: absolute;
+  inset: 0; background: radial-gradient(circle at 80% 20%, rgba(212,160,23,0.15), transparent 60%);
+  pointer-events: none;
+}
+.calc-output-label {
+  font-size: 12px; text-transform: uppercase;
+  letter-spacing: 0.2em; color: var(--gold);
+  margin-bottom: 16px; font-weight: 600;
+  position: relative;
+}
+.calc-output-value {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(48px, 6vw, 80px);
+  color: var(--gold); line-height: 1;
+  margin-bottom: 12px; font-weight: 300;
+  letter-spacing: -0.02em; position: relative;
+  transition: all 0.4s var(--ease);
+}
+.calc-output-sub {
+  color: var(--ink-muted); font-size: 14px;
+  position: relative;
+}
+.calc-output-breakdown {
+  margin-top: 32px; padding-top: 32px;
+  border-top: 1px solid rgba(212,160,23,0.2);
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 20px; position: relative;
+}
+.calc-breakdown-item {
+  text-align: left;
+}
+.calc-breakdown-item .bd-val {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; color: var(--gold);
+  line-height: 1.2;
+}
+.calc-breakdown-item .bd-lbl {
+  font-size: 11px; color: var(--ink-muted);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+.calc-disclaimer {
+  text-align: center; margin-top: 24px;
+  font-size: 11px; color: var(--ink-soft);
+  font-style: italic;
+  max-width: 560px; margin-left: auto; margin-right: auto;
+}
+@media (max-width: 900px) {
+  .calc-grid { grid-template-columns: 1fr; gap: 32px; }
+  .calc-inputs, .calc-output { padding: 32px 24px; }
+}
+
+
+/* STICKY URGENCY BANNER */
+.urgency-banner {
+  position: fixed; bottom: 24px;
+  left: 50%; transform: translateX(-50%) translateY(200%);
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--gold);
+  border-radius: 100px;
+  padding: 12px 24px;
+  display: flex; align-items: center; gap: 16px;
+  box-shadow: 0 20px 60px rgba(212,160,23,0.2),
+              0 0 40px rgba(212,160,23,0.1);
+  z-index: 99;
+  transition: transform 0.7s var(--ease-bounce, cubic-bezier(.34,1.56,.64,1));
+  max-width: calc(100% - 32px);
+}
+.urgency-banner.visible {
+  transform: translateX(-50%) translateY(0);
+}
+.urgency-banner .dot-red {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--mission);
+  animation: pulse-red 1.5s ease-in-out infinite;
+}
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(192,57,43,0.5); }
+  50% { opacity: 0.6; transform: scale(1.4); box-shadow: 0 0 0 8px rgba(192,57,43,0); }
+}
+.urgency-text {
+  font-size: 13px; color: var(--ink);
+  font-weight: 500;
+}
+.urgency-text strong {
+  color: var(--gold); font-weight: 700;
+}
+.urgency-cta {
+  background: var(--gold); color: var(--bg);
+  padding: 6px 16px; border-radius: 100px;
+  font-size: 12px; font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.urgency-cta:hover {
+  background: var(--gold-soft);
+  transform: translateX(2px);
+}
+.urgency-close {
+  width: 20px; height: 20px;
+  background: rgba(250,247,240,0.08);
+  border: none; border-radius: 50%;
+  color: var(--ink-muted); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; padding: 0;
+  transition: all 0.3s;
+}
+.urgency-close:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+@media (max-width: 640px) {
+  .urgency-banner {
+    padding: 10px 16px;
+    font-size: 11px;
+    gap: 10px;
+  }
+  .urgency-text { font-size: 11px; }
+  .urgency-cta { padding: 5px 12px; font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .fade-up { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <img src="assets/logo/mkp-logo-premium.png" alt="Marka da Paz" class="loader-logo">
+  <p class="loader-text">preparando a missão...</p>
+  <div class="loader-progress"><div class="loader-progress-fill"></div></div>
+</div>
+
+<canvas class="stars" id="stars"></canvas>
+<div class="grid-overlay"></div>
+<div class="progress-bar" id="progress"></div>
+
+<div class="demo-banner">
+  <span class="dot"></span>
+  Preview completa · 20 seções
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="nav">
+  <a href="#" class="nav-logo-wrap">
+    <img src="assets/logo/mkp-logo-premium.png" alt="Marka da Paz" class="nav-logo-img">
+    <span class="nav-logo-divider"></span>
+    <span class="nav-logo-tag">franquias</span>
+  </a>
+  <div class="nav-links">
+    <a href="#manifesto">Sobre</a>
+    <a href="#numeros">Números</a>
+    <a href="#modelos">Modelos</a>
+    <a href="#diferenciais">Diferenciais</a>
+    <a href="#testimonianze">Testemunhos</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="nav-cta">
+    <a href="#" class="nav-shop">Loja ↗</a>
+    <a href="#form" class="btn-primary"><span>Quero ser franqueado</span></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="hero-inner">
+    <span class="kicker label">Desde 1990 · +36 lojas no mundo</span>
+    <h1>
+      <span class="line1">Vista uma missão.</span>
+      <span class="line2">Leve Jesus para sua cidade.</span>
+    </h1>
+    <p class="hero-sub">
+      A maior grife de moda cristã do mundo procura os próximos franqueados
+      para vestir o Brasil com a palavra de Deus.
+    </p>
+    <div class="hero-cta">
+      <a href="#form" class="btn-primary btn-large">
+        <span>Quero ser franqueado MKP</span>
+        <span class="iconify" data-icon="solar:arrow-right-linear" style="font-size:18px;"></span>
+      </a>
+      <a href="#modelos" class="btn-ghost btn-large">Como funciona</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Role para conhecer a missão ↓</div>
+</section>
+
+<!-- SCROLL ANIMATION SECTION (placeholder) -->
+<section class="scroll-anim-section">
+  <div class="scroll-anim-sticky">
+    <div class="scroll-anim-placeholder">
+      <canvas id="scrollCanvas" class="scroll-anim-canvas"></canvas>
+      <div class="scroll-loader" id="scrollLoader">
+        <div class="scroll-loader-spinner"></div>
+        <p>Preparando a jornada...</p>
+      </div>
+    </div>
+    <div class="anim-annotation" id="ann-1">
+      <div class="ann-number">01</div>
+      <div class="ann-content">
+        <h4>De uma semente em Goiás</h4>
+        <p>À maior grife cristã do Brasil. 36 lojas e contando.</p>
+      </div>
+      <div class="ann-stat">+36</div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="section" id="manifesto">
+  <div class="container">
+    <div class="manifesto">
+      <div class="fade-up">
+        <span class="section-number">01 —</span>
+        <h2>Nasceu de um <span class="italic">sonho.</span></h2>
+        <p>
+          Em 1990, o pastor <strong style="color:var(--ink)">Itamar Batista</strong>
+          começou a vender camisetas para construir uma salinha de evangelismo infantil —
+          porque a igreja não tinha recursos. Com as vendas, a obra foi feita.
+          As crianças ouviram sobre Jesus. E veio a palavra profética:
+        </p>
+        <blockquote class="blockquote">
+          "A Marka da Paz será uma bênção<br>por onde passar."
+        </blockquote>
+        <span class="blockquote-caption">— Palavra profética fundadora, 1990</span>
+      </div>
+      <div class="manifesto-photo fade-up" style="border: none; padding: 0;">
+        <img src="https://cdn.shopify.com/s/files/1/0927/8249/4067/files/mkp_11.jpg" alt="Pastor Itamar Batista — fundador Marka da Paz" class="real-photo" style="border-radius: 24px;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO NOS TORNAMOS — crescita storica -->
+<section class="story-growth">
+  <div class="story-growth-grid">
+    <div class="story-image fade-up">
+      <img src="https://cdn.shopify.com/s/files/1/0927/8249/4067/files/mkp_12.jpg" alt="Ministério em movimento — evangelismo MKP" class="real-photo">
+    </div>
+    <div class="story-content fade-up">
+      <span class="section-number">02 —</span>
+      <h2>De uma salinha de igreja <span class="italic">para o mundo.</span></h2>
+      <p>
+        O que começou como um sonho de evangelizar crianças virou
+        uma rede global. Hoje a Marka da Paz é liderada pelos <strong style="color:var(--ink);">filhos do casal fundador</strong>
+        — também pastores e CEOs — que mantêm viva a essência
+        da marca: levar a palavra de Deus até os confins da Terra.
+      </p>
+      <blockquote class="story-quote">
+        "Nossas roupas carregam mensagens vivas da Bíblia.<br>
+        Cada peça é criada com oração."
+      </blockquote>
+      <div class="story-highlights">
+        <div class="story-highlight">
+          <span class="iconify" data-icon="solar:church-linear"></span>
+          <h5>Ministério ativo</h5>
+          <p>Evangelismo nas ruas em todas as franquias</p>
+        </div>
+        <div class="story-highlight">
+          <span class="iconify" data-icon="solar:crown-star-linear"></span>
+          <h5>Legado contínuo</h5>
+          <p>2ª geração à frente da empresa</p>
+        </div>
+        <div class="story-highlight">
+          <span class="iconify" data-icon="solar:hand-stars-linear"></span>
+          <h5>Oração em cada peça</h5>
+          <p>Design criado com propósito espiritual</p>
+        </div>
+        <div class="story-highlight">
+          <span class="iconify" data-icon="solar:global-linear"></span>
+          <h5>Alcance mundial</h5>
+          <p>Presença em lojas no Brasil e no mundo</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE 1990 → 2026 -->
+<section class="timeline">
+  <div class="container">
+    <div class="timeline-header fade-up">
+      <span class="label">34 anos de missão</span>
+      <h2>A jornada <span class="italic">MKP.</span></h2>
+    </div>
+    <div class="timeline-track">
+      <div class="timeline-item fade-up">
+        <div class="timeline-content">
+          <h4>O chamado</h4>
+          <p>Pastor Itamar Batista e Valdirene começam a vender camisetas em Goiânia para construir uma salinha de evangelismo infantil.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1990</div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-year">1996</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>Oficialização</h4>
+          <p>A Marka da Paz é registrada oficialmente. Nasce a identidade visual, o logotipo e o manifesto da marca.</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-content">
+          <h4>Primeira coleção</h4>
+          <p>Lançamento das primeiras coleções temáticas com mensagens bíblicas. A marca ganha presença nacional.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2005</div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-year">2015</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>Expansão</h4>
+          <p>A segunda geração assume a liderança. Início do modelo de franquias e da presença digital forte.</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-content">
+          <h4>Colab Nikolas Ferreira</h4>
+          <p>Coleção especial "Acorda Brasil!" em parceria com Nikolas Ferreira — maior colab da história MKP.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2023</div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-year">2026</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>+36 lojas no mundo</h4>
+          <p>149k seguidores. +200k vidas alcançadas. A maior grife de moda cristã do mundo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT propósito -->
+<section class="statement">
+  <div class="container">
+    <span class="label fade-up">Você sente o chamado?</span>
+    <h2 class="fade-up" style="margin-top:32px;">
+      Você quer empreender
+      <span class="italic-line">com propósito eterno</span>
+      e lucro real?
+    </h2>
+    <p class="statement-sub fade-up">Se sim, a Marka da Paz pode ser sua resposta.</p>
+  </div>
+</section>
+
+<!-- NUMEROS MKP -->
+<section class="section" id="numeros">
+  <div class="container">
+    <div class="numbers-header fade-up">
+      <span class="label">Os números da missão</span>
+      <h2 style="font-size:clamp(38px,4.5vw,64px);margin-top:24px;">Feitos. Não prometidos.</h2>
+    </div>
+    <div class="numbers-grid">
+      <div class="number-card fade-up">
+        <span class="iconify" data-icon="solar:shop-2-linear"></span>
+        <div class="number" data-target="36" data-prefix="+">+36</div>
+        <div class="label-card">Lojas no Brasil e no mundo</div>
+      </div>
+      <div class="number-card fade-up">
+        <span class="iconify" data-icon="solar:calendar-linear"></span>
+        <div class="number" data-target="34">34</div>
+        <div class="label-card">Anos de missão desde 1990</div>
+      </div>
+      <div class="number-card fade-up">
+        <span class="iconify" data-icon="solar:hand-heart-linear"></span>
+        <div class="number">+200k</div>
+        <div class="label-card">Vidas alcançadas com Jesus</div>
+      </div>
+      <div class="number-card fade-up">
+        <span class="iconify" data-icon="solar:users-group-rounded-linear"></span>
+        <div class="number">149k</div>
+        <div class="label-card">Seguidores no Instagram</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELOS -->
+<section class="section" id="modelos" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="modelos-header fade-up">
+      <span class="label">Escolha seu modelo</span>
+      <h2 style="margin-top:24px;">Três formas de levar <span class="italic" style="color:var(--gold);">a missão.</span></h2>
+      <p>Sem royalties. Sem taxa de publicidade. Com território protegido.</p>
+    </div>
+    <div class="modelos-grid">
+      <div class="modelo-card fade-up">
+        <span class="iconify" data-icon="solar:buildings-2-linear"></span>
+        <h3>Loja Física</h3>
+        <p>Presença marcante no seu bairro. Experiência completa MKP com atendimento personalizado.</p>
+        <span class="badge-gold">Faturamento até R$ 100k/mês</span>
+      </div>
+      <div class="modelo-card fade-up">
+        <span class="iconify" data-icon="solar:box-linear"></span>
+        <h3>Contêiner</h3>
+        <p>Flexibilidade máxima. Ideal para eventos, shoppings, feiras e comunidades.</p>
+        <span class="badge-gold">Mobilidade total</span>
+      </div>
+      <div class="modelo-card fade-up">
+        <span class="iconify" data-icon="solar:laptop-linear"></span>
+        <h3>Vendas Online</h3>
+        <p>Empreenda de casa. Todo o catálogo MKP na sua loja virtual personalizada.</p>
+        <span class="badge-gold">Investimento reduzido</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JORNADA — 5 ETAPAS -->
+<section class="jornada">
+  <div class="container">
+    <div class="jornada-header fade-up">
+      <span class="label">Como se tornar franqueado</span>
+      <h2>Da candidatura à <span class="italic">inauguração.</span></h2>
+      <p>Um processo simples e claro em 5 etapas. Nossa equipe te acompanha do primeiro contato à abertura da sua franquia.</p>
+    </div>
+    <div class="jornada-steps">
+      <div class="jornada-step fade-up">
+        <div class="step-number">1</div>
+        <span class="iconify step-icon" data-icon="solar:document-add-linear"></span>
+        <h4 class="step-title">Candidatura</h4>
+        <p class="step-desc">Preencha o formulário e nossa equipe responde em até 24h.</p>
+      </div>
+      <div class="jornada-step fade-up">
+        <div class="step-number">2</div>
+        <span class="iconify step-icon" data-icon="solar:videocamera-linear"></span>
+        <h4 class="step-title">Reunião online</h4>
+        <p class="step-desc">Call de apresentação do modelo, valores e territórios disponíveis.</p>
+      </div>
+      <div class="jornada-step fade-up">
+        <div class="step-number">3</div>
+        <span class="iconify step-icon" data-icon="solar:map-point-linear"></span>
+        <h4 class="step-title">Escolha do ponto</h4>
+        <p class="step-desc">Aprovamos juntos o local e o modelo ideal para sua cidade.</p>
+      </div>
+      <div class="jornada-step fade-up">
+        <div class="step-number">4</div>
+        <span class="iconify step-icon" data-icon="solar:graduation-linear"></span>
+        <h4 class="step-title">Treinamento</h4>
+        <p class="step-desc">Formação completa sobre gestão, marketing e ministério MKP.</p>
+      </div>
+      <div class="jornada-step fade-up">
+        <div class="step-number">5</div>
+        <span class="iconify step-icon" data-icon="solar:confetti-minimalistic-linear"></span>
+        <h4 class="step-title">Inauguração</h4>
+        <p class="step-desc">Abertura oficial da sua franquia com suporte total da matriz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMEROS ECONÔMICOS -->
+<section class="economics">
+  <div class="container">
+    <div class="economics-grid">
+      <div class="fade-up">
+        <span class="label">O valor real</span>
+        <h2 style="margin-top:20px;">Os números que <strong>importam.</strong></h2>
+      </div>
+      <div class="econ-stats">
+        <div class="econ-stat fade-up">
+          <div class="econ-number">R$ 60k</div>
+          <div class="econ-label">Faturamento médio mensal por franquia</div>
+        </div>
+        <div class="econ-stat fade-up">
+          <div class="econ-number">R$ 15k</div>
+          <div class="econ-label">Lucro líquido mensal médio</div>
+        </div>
+        <div class="econ-stat fade-up">
+          <div class="econ-number">25–29%</div>
+          <div class="econ-label">Margem de lucro consolidada</div>
+        </div>
+        <div class="econ-stat fade-up">
+          <div class="econ-number">12–18 meses</div>
+          <div class="econ-label">ROI do investimento inicial</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCOLATORE ROI -->
+<section class="calculator-section">
+  <div class="container">
+    <div class="calc-header fade-up">
+      <span class="label">Simulador financeiro</span>
+      <h2>Calcule seu <span class="italic">retorno</span> real.</h2>
+      <p>Ajuste os parâmetros e veja quanto você pode faturar como franqueado MKP. Números baseados na média real da rede.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="calc-inputs fade-up">
+        <h3>Seus parâmetros</h3>
+        <div class="calc-field">
+          <div class="calc-field-head">
+            <span class="calc-field-label">Modelo de franquia</span>
+            <span class="calc-field-value" id="calc-model-label">Loja Física</span>
+          </div>
+          <input type="range" class="calc-slider" id="calc-model" min="1" max="3" value="2" step="1">
+          <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.1em;">
+            <span>Online</span>
+            <span>Contêiner</span>
+            <span>Loja Física</span>
+          </div>
+        </div>
+        <div class="calc-field">
+          <div class="calc-field-head">
+            <span class="calc-field-label">Faturamento mensal</span>
+            <span class="calc-field-value" id="calc-rev-label">R$ 60.000</span>
+          </div>
+          <input type="range" class="calc-slider" id="calc-revenue" min="30000" max="100000" value="60000" step="5000">
+          <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:var(--ink-soft);">
+            <span>R$ 30k</span>
+            <span>R$ 100k</span>
+          </div>
+        </div>
+        <div class="calc-field">
+          <div class="calc-field-head">
+            <span class="calc-field-label">Margem de lucro</span>
+            <span class="calc-field-value" id="calc-margin-label">25%</span>
+          </div>
+          <input type="range" class="calc-slider" id="calc-margin" min="20" max="29" value="25" step="1">
+          <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:var(--ink-soft);">
+            <span>20%</span>
+            <span>29%</span>
+          </div>
+        </div>
+        <div class="calc-field" style="margin-bottom:0;">
+          <div class="calc-field-head">
+            <span class="calc-field-label">Período</span>
+            <span class="calc-field-value" id="calc-months-label">12 meses</span>
+          </div>
+          <input type="range" class="calc-slider" id="calc-months" min="3" max="36" value="12" step="1">
+          <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:var(--ink-soft);">
+            <span>3 meses</span>
+            <span>36 meses</span>
+          </div>
+        </div>
+      </div>
+      <div class="calc-output fade-up">
+        <div class="calc-output-label">Seu lucro líquido projetado</div>
+        <div class="calc-output-value" id="calc-profit">R$ 180.000</div>
+        <div class="calc-output-sub">Em 12 meses, como franqueado Loja Física</div>
+        <div class="calc-output-breakdown">
+          <div class="calc-breakdown-item">
+            <div class="bd-val" id="calc-monthly">R$ 15.000</div>
+            <div class="bd-lbl">Lucro mensal médio</div>
+          </div>
+          <div class="calc-breakdown-item">
+            <div class="bd-val" id="calc-total-rev">R$ 720.000</div>
+            <div class="bd-lbl">Faturamento total</div>
+          </div>
+          <div class="calc-breakdown-item">
+            <div class="bd-val" id="calc-roi-time">12 meses</div>
+            <div class="bd-lbl">Tempo de ROI</div>
+          </div>
+          <div class="calc-breakdown-item">
+            <div class="bd-val" style="color:var(--ink);">0</div>
+            <div class="bd-lbl">Royalties pagos 🙌</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-disclaimer fade-up">
+      * Simulação baseada em dados médios da rede MKP. Resultados reais podem variar conforme localização, gestão e esforço do franqueado. ZERO royalties e ZERO taxa de publicidade em todos os modelos.
+    </p>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="diferenciais" id="diferenciais">
+  <div class="container">
+    <div class="dif-header fade-up">
+      <span class="label">Por que MKP</span>
+      <h2 style="margin-top:24px;">O que nenhuma outra <span class="italic">franquia oferece.</span></h2>
+    </div>
+    <div class="dif-grid">
+      <div class="dif-card fade-up">
+        <span class="iconify" data-icon="solar:tag-price-cross-linear"></span>
+        <h4>Zero Royalties</h4>
+        <p>Você paga uma única vez. Os lucros ficam 100% com você, para sempre.</p>
+      </div>
+      <div class="dif-card fade-up">
+        <span class="iconify" data-icon="solar:shield-check-linear"></span>
+        <h4>Território Protegido</h4>
+        <p>Sua cidade, sua franquia. Garantimos exclusividade geográfica.</p>
+      </div>
+      <div class="dif-card fade-up">
+        <span class="iconify" data-icon="solar:users-group-rounded-linear"></span>
+        <h4>Suporte Completo</h4>
+        <p>Treinamento, marketing, produtos e estrutura. Você não empreende sozinho.</p>
+      </div>
+      <div class="dif-card fade-up">
+        <span class="iconify" data-icon="solar:bag-heart-linear"></span>
+        <h4>Produto Próprio</h4>
+        <p>Coleções exclusivas. Design original. Qualidade premium desde 1990.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MERCADO statement -->
+<section class="mercado">
+  <div class="container">
+    <span class="label fade-up">O chamado é gigante</span>
+    <h2 class="fade-up">185 milhões <br>de cristãos.</h2>
+    <p class="fade-up">
+      Um mercado de <strong style="color:var(--ink);">R$ 61 bilhões por ano</strong>.
+      Esperando por quem vai vestir o Brasil com a palavra de Deus.
+    </p>
+  </div>
+</section>
+
+<!-- TESTIMONIANZE -->
+<section class="testimonials" id="testimonianze">
+  <div class="testimonials-bg">
+    <img src="https://cdn.shopify.com/s/files/1/0927/8249/4067/files/mkp_13.jpg" alt="" class="real-photo testimonials-bg-img">
+  </div>
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="testimonials-header fade-up">
+      <span class="label">Quem já veste a missão</span>
+      <h2 style="margin-top:24px;">Histórias de <span class="italic">transformação.</span></h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card fade-up">
+        <div class="test-photo"><span class="iconify" data-icon="solar:user-circle-linear"></span></div>
+        <blockquote class="test-quote">"A Marka da Paz foi a melhor escolha que já fiz. Investir em um negócio que combina propósito e lucro é simplesmente incrível."</blockquote>
+        <div class="test-info">
+          <div>
+            <div class="test-name">[Nome Franqueado]</div>
+            <div class="test-city">[Cidade — UF]</div>
+          </div>
+          <span class="test-badge">R$ 80k 1º mês</span>
+        </div>
+      </div>
+      <div class="test-card fade-up">
+        <div class="test-photo"><span class="iconify" data-icon="solar:user-circle-linear"></span></div>
+        <blockquote class="test-quote">"Não é apenas uma loja — é um ministério. Cada cliente que entra, ouve sobre Jesus. Isso não tem preço."</blockquote>
+        <div class="test-info">
+          <div>
+            <div class="test-name">[Nome Franqueado]</div>
+            <div class="test-city">[Cidade — UF]</div>
+          </div>
+          <span class="test-badge">3 anos MKP</span>
+        </div>
+      </div>
+      <div class="test-card fade-up">
+        <div class="test-photo"><span class="iconify" data-icon="solar:user-circle-linear"></span></div>
+        <blockquote class="test-quote">"Abri minha franquia contêiner há 18 meses. Já cobri o investimento inicial e hoje vivo da minha missão."</blockquote>
+        <div class="test-info">
+          <div>
+            <div class="test-name">[Nome Franqueado]</div>
+            <div class="test-city">[Cidade — UF]</div>
+          </div>
+          <span class="test-badge">ROI 18 meses</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS / menzioni -->
+<section class="press">
+  <div class="press-label fade-up">A MKP já foi destaque em</div>
+  <div class="press-grid">
+    <div class="press-item fade-up">Instagram</div>
+    <div class="press-item fade-up">YouTube</div>
+    <div class="press-item fade-up">Band Goiás</div>
+    <div class="press-item fade-up">Gospel+</div>
+    <div class="press-item fade-up">Jovem Pan</div>
+  </div>
+</section>
+
+<!-- PROJETOS SOCIAIS -->
+<section class="social">
+  <div class="social-photo-bg">
+    <img src="https://cdn.shopify.com/s/files/1/0927/8249/4067/files/mkp_15.jpg" alt="" class="real-photo social-real-img">
+  </div>
+  <div class="social-content fade-up">
+    <span class="label">Mais do que vender</span>
+    <h2>Cada camiseta planta <br>uma semente.</h2>
+    <p>
+      +1,5 milhão de pessoas alcançadas. Projetos sociais ativos em todo o Brasil.
+      Vidas restauradas, famílias reconciliadas, milagres testemunhados.
+    </p>
+  </div>
+</section>
+
+
+<!-- COLEÇÕES -->
+<section class="colecoes">
+  <div class="container">
+    <div class="colecoes-header fade-up">
+      <span class="label">Quem veste MKP</span>
+      <h2 style="margin-top:24px;">Coleções com <span class="italic" style="color:var(--gold);">propósito.</span></h2>
+    </div>
+    <div class="colecoes-grid">
+      <a href="#" class="colecao-card fade-up">
+        <img src="https://markadapazoficial.com.br/cdn/shop/files/Design_sem_nome_91.jpg?width=500" alt="Coleção Brasil MKP" class="real-photo">
+        <span class="colecao-label">Coleção Brasil MKP</span>
+      </a>
+      <a href="#" class="colecao-card fade-up">
+        <img src="https://markadapazoficial.com.br/cdn/shop/files/7_8e8e1c14-bfad-427b-b860-e380317f3b47.jpg?width=500" alt="Filhos da Promessa" class="real-photo">
+        <span class="colecao-label">Filhos da Promessa</span>
+      </a>
+      <a href="#" class="colecao-card fade-up">
+        <img src="https://markadapazoficial.com.br/cdn/shop/files/6_edebf48e-fe09-4634-b46f-0e0575436dde.jpg?width=500" alt="Every Day" class="real-photo">
+        <span class="colecao-label">Every Day</span>
+      </a>
+      <a href="#" class="colecao-card fade-up">
+        <img src="https://markadapazoficial.com.br/cdn/shop/files/imgi_27_619469912_18549899221049202_1434163006184560271_n.jpg?width=500" alt="Colab Nikolas Ferreira" class="real-photo">
+        <span class="colecao-label">Colab Nikolas Ferreira</span>
+      </a>
+    </div>
+    <div class="colecoes-cta fade-up">
+      <a href="#" class="btn-ghost btn-large">
+        Ver todas na loja online
+        <span class="iconify" data-icon="solar:arrow-right-up-linear" style="font-size:18px;"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MAPPA TERRITORI -->
+<section class="mapa-section">
+  <div class="mapa-grid">
+    <div class="mapa-left fade-up">
+      <span class="label">Territórios limitados</span>
+      <h2>Sua cidade pode ser <span class="italic">a próxima.</span></h2>
+      <p>Garantimos <strong style="color:var(--gold);">exclusividade geográfica</strong> — apenas uma franquia MKP por cidade. Muitas capitais já têm unidades ativas, mas ainda há territórios disponíveis em todo o Brasil.</p>
+      <p>Verifique agora se sua cidade tem disponibilidade. A missão está avançando rápido.</p>
+      <div class="mapa-stats">
+        <div class="mapa-stat">
+          <div class="mapa-stat-num">+36</div>
+          <div class="mapa-stat-lbl">Lojas ativas</div>
+        </div>
+        <div class="mapa-stat">
+          <div class="mapa-stat-num">15+</div>
+          <div class="mapa-stat-lbl">Estados com presença</div>
+        </div>
+        <div class="mapa-stat">
+          <div class="mapa-stat-num">100+</div>
+          <div class="mapa-stat-lbl">Cidades disponíveis</div>
+        </div>
+      </div>
+    </div>
+    <div class="mapa-visual fade-up">
+      <svg class="mapa-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+        <!-- Brazil silhouette (simplified) -->
+        <path d="M 165 85 Q 180 75 210 78 L 250 75 Q 290 78 320 88 L 340 105 L 355 130 L 370 155 L 385 185 L 395 220 L 400 255 L 395 290 L 380 320 L 360 345 L 335 370 L 315 390 L 285 405 L 255 420 L 225 425 L 200 418 L 180 400 L 165 378 L 150 350 L 138 320 L 130 285 L 125 250 L 128 215 L 135 180 L 145 145 L 155 115 Z"
+              fill="rgba(212,160,23,0.06)"
+              stroke="rgba(212,160,23,0.4)"
+              stroke-width="1.5"
+              stroke-linejoin="round"/>
+      </svg>
+      <!-- Pins (percentual positions) -->
+      <div class="mapa-pin taken" style="top: 32%; left: 40%;" title="Goiânia, GO"></div>
+      <div class="mapa-pin taken" style="top: 28%; left: 55%;" title="Salvador, BA"></div>
+      <div class="mapa-pin taken" style="top: 52%; left: 52%;" title="Belo Horizonte, MG"></div>
+      <div class="mapa-pin taken" style="top: 62%; left: 48%;" title="São Paulo, SP"></div>
+      <div class="mapa-pin taken" style="top: 68%; left: 45%;" title="Curitiba, PR"></div>
+      <div class="mapa-pin" style="top: 20%; left: 38%;" title="Brasília, DF - Disponível"></div>
+      <div class="mapa-pin" style="top: 40%; left: 62%;" title="Recife, PE - Disponível"></div>
+      <div class="mapa-pin" style="top: 55%; left: 60%;" title="Rio de Janeiro, RJ - Disponível"></div>
+      <div class="mapa-pin" style="top: 75%; left: 42%;" title="Porto Alegre, RS - Disponível"></div>
+      <div class="mapa-pin" style="top: 25%; left: 25%;" title="Manaus, AM - Disponível"></div>
+      <div class="mapa-pin" style="top: 45%; left: 30%;" title="Cuiabá, MT - Disponível"></div>
+      <div class="mapa-pin" style="top: 15%; left: 50%;" title="Fortaleza, CE - Disponível"></div>
+      <div class="mapa-legend">
+        <span><span class="dot avail"></span> Território disponível</span>
+        <span><span class="dot taken"></span> Franquia ativa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM CANDIDATURA -->
+<section class="form-section" id="form">
+  <div class="container">
+    <div class="form-grid">
+      <div class="form-left fade-up">
+        <span class="label">Chegou a sua vez</span>
+        <h2>Sua cidade pode ser <span class="italic">a próxima.</span></h2>
+        <p>
+          Preencha o formulário. Nossa equipe entra em contato em até 24 horas
+          com a apresentação completa da franquia, valores de investimento e
+          disponibilidade de território.
+        </p>
+        <p class="small">
+          <strong style="color:var(--gold);">⚠ Territórios limitados.</strong>
+          Garantimos exclusividade geográfica — apenas uma franquia por cidade.
+          Verifique agora a disponibilidade para a sua região.
+        </p>
+      </div>
+      <form class="form-card fade-up" onsubmit="event.preventDefault(); alert('✅ Candidatura recebida! Nossa equipe entra em contato em até 24h.');">
+        <div class="form-row">
+          <label>Nome completo</label>
+          <input type="text" required placeholder="Seu nome">
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>WhatsApp</label>
+            <input type="tel" required placeholder="(00) 00000-0000">
+          </div>
+          <div class="form-row">
+            <label>Email</label>
+            <input type="email" required placeholder="seu@email.com">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>Cidade</label>
+            <input type="text" required placeholder="Cidade">
+          </div>
+          <div class="form-row">
+            <label>Estado</label>
+            <select required>
+              <option value="">Selecione</option>
+              <option>Acre (AC)</option>
+              <option>Alagoas (AL)</option>
+              <option>Amazonas (AM)</option>
+              <option>Bahia (BA)</option>
+              <option>Goiás (GO)</option>
+              <option>São Paulo (SP)</option>
+              <option>...</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Investimento disponível</label>
+          <select required>
+            <option value="">Selecione a faixa</option>
+            <option>Até R$ 30.000</option>
+            <option>R$ 30.000 – R$ 80.000</option>
+            <option>R$ 80.000 – R$ 150.000</option>
+            <option>Acima de R$ 150.000</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Modelo de interesse</label>
+          <div class="form-checkboxes">
+            <label class="form-check"><input type="checkbox"> Loja Física</label>
+            <label class="form-check"><input type="checkbox"> Contêiner</label>
+            <label class="form-check"><input type="checkbox"> Online</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Mensagem (opcional)</label>
+          <textarea placeholder="Conte um pouco sobre você e seu sonho..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary btn-xl" style="width:100%;justify-content:center;">
+          <span>Quero ser franqueado MKP</span>
+          <span class="iconify" data-icon="solar:arrow-right-linear" style="font-size:18px;"></span>
+        </button>
+        <p class="form-whatsapp-link">
+          Prefere WhatsApp? <a href="https://wa.link/0n5qa4" target="_blank">Falar agora →</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-header fade-up">
+      <span class="label">Perguntas frequentes</span>
+      <h2 style="margin-top:24px;">Ainda tem <span class="italic" style="color:var(--gold);">dúvidas?</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item fade-up">
+        <div class="faq-q">
+          <span>Quanto preciso investir para abrir uma franquia MKP?</span>
+          <span class="iconify" data-icon="solar:add-circle-linear"></span>
+        </div>
+        <div class="faq-a">O investimento varia conforme o modelo escolhido (loja física, contêiner ou online). Entre em contato para receber a apresentação completa com todos os valores e formas de pagamento disponíveis.</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q">
+          <span>Preciso ser cristão para ser franqueado?</span>
+          <span class="iconify" data-icon="solar:add-circle-linear"></span>
+        </div>
+        <div class="faq-a">Ser alinhado com os valores cristãos é essencial — nossa marca é um ministério. Porém, o mais importante é o propósito genuíno de evangelizar através da moda.</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q">
+          <span>Quanto tempo até o retorno do investimento?</span>
+          <span class="iconify" data-icon="solar:add-circle-linear"></span>
+        </div>
+        <div class="faq-a">O ROI médio é de 12 a 18 meses, com margem de lucro entre 25% e 29% e faturamento médio mensal de R$ 60.000 por franquia.</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q">
+          <span>Preciso pagar royalties?</span>
+          <span class="iconify" data-icon="solar:add-circle-linear"></span>
+        </div>
+        <div class="faq-a">Não. A Marka da Paz não cobra royalties nem taxa de publicidade. Você investe uma vez e os lucros são 100% seus.</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q">
+          <span>Tem território disponível na minha cidade?</span>
+          <span class="iconify" data-icon="solar:add-circle-linear"></span>
+        </div>
+        <div class="faq-a">Preencha o formulário acima com sua cidade. Nossa equipe verifica a disponibilidade e retorna em até 24h.</div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q">
+          <span>Que suporte recebo como franqueado?</span>
+          <span class="iconify" data-icon="solar:add-circle-linear"></span>
+        </div>
+        <div class="faq-a">Treinamento inicial, material de marketing, acesso ao catálogo completo, suporte de gestão e acompanhamento contínuo. Você nunca empreende sozinho.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCERIAS -->
+<section class="parcerias">
+  <div class="container">
+    <div class="parcerias-header fade-up">
+      <span class="label">Mais que franqueados — uma família</span>
+      <h2>O que você <span class="italic">recebe</span> ao entrar.</h2>
+      <p>Mais do que uma loja: um ecossistema completo para seu sucesso.</p>
+    </div>
+    <div class="parcerias-grid">
+      <div class="parc-card fade-up">
+        <span class="iconify" data-icon="solar:box-minimalistic-linear"></span>
+        <h5>Fornecimento contínuo</h5>
+        <p>Catálogo completo sempre abastecido pela fábrica própria em Goiás.</p>
+      </div>
+      <div class="parc-card fade-up">
+        <span class="iconify" data-icon="solar:graph-up-linear"></span>
+        <h5>Marketing centralizado</h5>
+        <p>Campanhas nacionais, ads digitais e material pronto para sua loja.</p>
+      </div>
+      <div class="parc-card fade-up">
+        <span class="iconify" data-icon="solar:chat-square-call-linear"></span>
+        <h5>Suporte 7 dias</h5>
+        <p>Equipe dedicada de segunda a domingo para resolver qualquer dúvida.</p>
+      </div>
+      <div class="parc-card fade-up">
+        <span class="iconify" data-icon="solar:medal-star-linear"></span>
+        <h5>Eventos anuais</h5>
+        <p>Convenções, treinamentos e encontros com toda a rede de franqueados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="container">
+    <img src="assets/logo/mkp-logo-premium.png" alt="Marka da Paz" class="cta-logo fade-up">
+    <span class="label fade-up">Vista uma missão</span>
+    <h2 class="fade-up">Seja o próximo <strong>franqueado MKP.</strong></h2>
+    <div class="hero-cta fade-up" style="margin-top:32px;">
+      <a href="#form" class="btn-primary btn-xl">
+        <span>Quero ser franqueado</span>
+        <span class="iconify" data-icon="solar:arrow-right-linear" style="font-size:18px;"></span>
+      </a>
+      <a href="https://wa.link/0n5qa4" target="_blank" class="btn-ghost btn-xl">
+        <span class="iconify" data-icon="solar:chat-round-linear" style="font-size:18px;"></span>
+        Falar no WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="assets/logo/mkp-logo-premium.png" alt="Marka da Paz">
+      <p>Vestindo o Brasil com a palavra de Deus desde 1990.</p>
+    </div>
+    <div>
+      <h5>Franquia</h5>
+      <ul>
+        <li><a href="#manifesto">Sobre nós</a></li>
+        <li><a href="#modelos">Modelos</a></li>
+        <li><a href="#numeros">Números</a></li>
+        <li><a href="#form">Candidatura</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#" target="_blank">Loja online ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contato</h5>
+      <ul>
+        <li>markadapaz.sac@gmail.com</li>
+        <li><a href="https://wa.link/0n5qa4" target="_blank">WhatsApp →</a></li>
+        <li>Abadia de Goiás, GO</li>
+        <li style="font-size:12px;color:var(--ink-soft);margin-top:16px;">CNPJ: 53.141.987/0001-20</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-legal">© 2026 Marka da Paz · Todos os direitos reservados</div>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/markadapaz" target="_blank" aria-label="Instagram"><span class="iconify" data-icon="solar:instagram-linear"></span></a>
+      <a href="https://www.facebook.com/markadapaz" target="_blank" aria-label="Facebook"><span class="iconify" data-icon="solar:facebook-linear"></span></a>
+      <a href="https://www.youtube.com/MARKADAPAZ" target="_blank" aria-label="YouTube"><span class="iconify" data-icon="solar:youtube-linear"></span></a>
+      <a href="https://www.tiktok.com/@markadapazoficial" target="_blank" aria-label="TikTok"><span class="iconify" data-icon="solar:tiktok-linear"></span></a>
+      <a href="https://br.pinterest.com/markadapazoficial/" target="_blank" aria-label="Pinterest"><span class="iconify" data-icon="solar:pinterest-linear"></span></a>
+    </div>
+  </div>
+</footer>
+
+<!-- URGENCY BANNER -->
+<div class="urgency-banner" id="urgencyBanner">
+  <span class="dot-red"></span>
+  <span class="urgency-text">Apenas <strong>3 territórios</strong> restantes em São Paulo</span>
+  <a href="#form" class="urgency-cta">Garantir →</a>
+  <button class="urgency-close" onclick="document.getElementById('urgencyBanner').classList.remove('visible')" aria-label="Chiudi">✕</button>
+</div>
+
+<script>
+// Hide loader after short delay
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 2500);
+});
+
+// Starscape
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+const stars = [];
+for (let i = 0; i < 150; i++) {
+  stars.push({
+    x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+    r: Math.random() * 1.2, opacity: Math.random() * 0.8 + 0.2,
+    twinkleSpeed: Math.random() * 0.02 + 0.005,
+    twinklePhase: Math.random() * Math.PI * 2,
+    vy: Math.random() * 0.15 + 0.05
+  });
+}
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    s.twinklePhase += s.twinkleSpeed;
+    s.y += s.vy;
+    if (s.y > canvas.height) s.y = 0;
+    const op = s.opacity * (0.5 + Math.sin(s.twinklePhase) * 0.5);
+    ctx.fillStyle = `rgba(212, 160, 23, ${op})`;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// Progress bar + navbar scroll
+const nav = document.getElementById('nav');
+const progress = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = (scrolled / maxScroll) * 100;
+  progress.style.width = pct + '%';
+  if (scrolled > 80) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+
+  // Annotation card handled by scroll animation IIFE below
+}, { passive: true });
+
+// Fade up observer
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), (i % 4) * 80);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.addEventListener('click', () => {
+    item.classList.toggle('open');
+  });
+});
+
+// Form checkboxes
+document.querySelectorAll('.form-check').forEach(check => {
+  check.addEventListener('click', (e) => {
+    e.preventDefault();
+    check.classList.toggle('checked');
+    const input = check.querySelector('input');
+    input.checked = !input.checked;
+  });
+});
+
+// ===== V3 — ROI CALCULATOR =====
+const MODEL_LABELS = { 1: 'Online', 2: 'Contêiner', 3: 'Loja Física' };
+const fmtBRL = n => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+
+function updateCalc() {
+  const model = parseInt(document.getElementById('calc-model').value);
+  const revenue = parseInt(document.getElementById('calc-revenue').value);
+  const margin = parseInt(document.getElementById('calc-margin').value);
+  const months = parseInt(document.getElementById('calc-months').value);
+  
+  document.getElementById('calc-model-label').textContent = MODEL_LABELS[model];
+  document.getElementById('calc-rev-label').textContent = fmtBRL(revenue);
+  document.getElementById('calc-margin-label').textContent = margin + '%';
+  document.getElementById('calc-months-label').textContent = months + (months === 1 ? ' mês' : ' meses');
+  
+  const monthlyProfit = revenue * (margin / 100);
+  const totalProfit = monthlyProfit * months;
+  const totalRev = revenue * months;
+  
+  const profitEl = document.getElementById('calc-profit');
+  profitEl.textContent = fmtBRL(totalProfit);
+  profitEl.style.transform = 'scale(1.05)';
+  setTimeout(() => profitEl.style.transform = 'scale(1)', 200);
+  
+  document.getElementById('calc-monthly').textContent = fmtBRL(monthlyProfit);
+  document.getElementById('calc-total-rev').textContent = fmtBRL(totalRev);
+  
+  // Calcola tempo ROI in base al modello (investimento stimato)
+  const estimatedInvestment = { 1: 30000, 2: 80000, 3: 150000 }[model];
+  const roiMonths = Math.ceil(estimatedInvestment / monthlyProfit);
+  document.getElementById('calc-roi-time').textContent = roiMonths + (roiMonths === 1 ? ' mês' : ' meses');
+  
+  const subEl = document.querySelector('.calc-output-sub');
+  subEl.textContent = `Em ${months} ${months === 1 ? 'mês' : 'meses'}, como franqueado ${MODEL_LABELS[model]}`;
+}
+
+['calc-model', 'calc-revenue', 'calc-margin', 'calc-months'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', updateCalc);
+});
+// Trigger initial render
+if (document.getElementById('calc-model')) updateCalc();
+
+
+// ===== V3 — STICKY URGENCY BANNER =====
+const urgencyBanner = document.getElementById('urgencyBanner');
+let urgencyShown = false;
+window.addEventListener('scroll', () => {
+  if (window.scrollY > window.innerHeight * 1.5 && !urgencyShown) {
+    urgencyShown = true;
+    setTimeout(() => {
+      if (urgencyBanner) urgencyBanner.classList.add('visible');
+    }, 500);
+  }
+}, { passive: true });
+
+// ===== SCROLL ANIMATION — Da Semente ao Reino =====
+(function() {
+  const FRAME_COUNT = 120;
+  const FRAME_DIR = 'assets/frames-upscaled';
+  const FRAME_EXT = 'webp';
+  const canvas = document.getElementById('scrollCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const loader = document.getElementById('scrollLoader');
+  const frames = [];
+  let loadedCount = 0;
+  let currentFrame = -1;
+  let ticking = false;
+
+  // Resize canvas for retina
+  function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    const container = canvas.parentElement;
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    if (currentFrame >= 0) drawFrame(currentFrame);
+  }
+
+  // Draw frame with cover-fit (desktop) / zoomed contain (mobile)
+  function drawFrame(index) {
+    const img = frames[index];
+    if (!img || !img.complete) return;
+    const cw = canvas.width;
+    const ch = canvas.height;
+    ctx.clearRect(0, 0, cw, ch);
+
+    const imgRatio = img.naturalWidth / img.naturalHeight;
+    const canvasRatio = cw / ch;
+    let drawW, drawH, drawX, drawY;
+
+    if (window.innerWidth > 768) {
+      // Desktop: cover-fit
+      if (canvasRatio > imgRatio) {
+        drawW = cw;
+        drawH = cw / imgRatio;
+      } else {
+        drawH = ch;
+        drawW = ch * imgRatio;
+      }
+    } else {
+      // Mobile: zoomed contain
+      const zoom = 1.2;
+      if (canvasRatio > imgRatio) {
+        drawH = ch * zoom;
+        drawW = drawH * imgRatio;
+      } else {
+        drawW = cw * zoom;
+        drawH = drawW / imgRatio;
+      }
+    }
+    drawX = (cw - drawW) / 2;
+    drawY = (ch - drawH) / 2;
+    ctx.drawImage(img, drawX, drawY, drawW, drawH);
+  }
+
+  // Preload all frames
+  for (let i = 1; i <= FRAME_COUNT; i++) {
+    const img = new Image();
+    img.src = FRAME_DIR + '/frame_' + String(i).padStart(4, '0') + '.' + FRAME_EXT;
+    img.onload = function() {
+      loadedCount++;
+      if (loadedCount === FRAME_COUNT) {
+        loader.classList.add('hidden');
+        resizeCanvas();
+        drawFrame(0);
+        currentFrame = 0;
+      }
+    };
+    img.onerror = function() {
+      loadedCount++;
+      if (loadedCount === FRAME_COUNT) {
+        loader.classList.add('hidden');
+        resizeCanvas();
+        drawFrame(0);
+        currentFrame = 0;
+      }
+    };
+    frames.push(img);
+  }
+
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  // Scroll handler — map progress to frame index
+  window.addEventListener('scroll', function() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function() {
+      const section = document.querySelector('.scroll-anim-section');
+      const rect = section.getBoundingClientRect();
+      const scrollableHeight = section.offsetHeight - window.innerHeight;
+      const progress = Math.min(1, Math.max(0, -rect.top / scrollableHeight));
+      const frameIndex = Math.min(FRAME_COUNT - 1, Math.floor(progress * FRAME_COUNT));
+
+      if (frameIndex !== currentFrame && loadedCount === FRAME_COUNT) {
+        currentFrame = frameIndex;
+        drawFrame(frameIndex);
+      }
+
+      // Annotation card visibility (show at 40%-90% progress)
+      const ann = document.getElementById('ann-1');
+      if (ann) {
+        if (progress > 0.4 && progress < 0.9) {
+          ann.classList.add('visible');
+        } else {
+          ann.classList.remove('visible');
+        }
+      }
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
